@@ -1,0 +1,549 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <title>Отчет по оцифровке паспортов</title>
+  <style>
+    :root {
+      --bg: #edf5ff;
+      --card: #ffffff;
+      --ink: #163b66;
+      --muted: #5a7691;
+      --accent: #0b79cd;
+      --accent-dark: #0f4f82;
+      --accent-soft: #e8f3ff;
+      --warn: #c77811;
+      --warn-soft: #fff3e2;
+      --border: #d4e4f5;
+      --shadow: 0 18px 40px rgba(16, 79, 130, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Segoe UI", "Arial", sans-serif;
+      background:
+        radial-gradient(circle at top right, rgba(11, 121, 205, 0.1), transparent 22rem),
+        linear-gradient(180deg, #f8fbff, var(--bg));
+      color: var(--ink);
+    }
+
+    header {
+      padding: 2rem 2.5rem 1.25rem;
+    }
+
+    .hero {
+      display: grid;
+      grid-template-columns: minmax(220px, 290px) 1fr;
+      gap: 1.6rem;
+      align-items: center;
+      background: linear-gradient(135deg, #ffffff 0%, #f5fbff 54%, #dfeefe 100%);
+      border: 1px solid var(--border);
+      border-radius: 28px;
+      padding: 1.75rem 2rem;
+      box-shadow: var(--shadow);
+    }
+
+    .hero-logo {
+      min-width: 0;
+    }
+
+    .hero-logo img {
+      width: 100%;
+      max-width: 240px;
+      height: auto;
+      display: block;
+    }
+
+    .hero-copy {
+      min-width: 0;
+    }
+
+    .eyebrow {
+      color: var(--accent);
+      font-size: 0.8rem;
+      font-weight: 800;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      margin-bottom: 0.6rem;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(2rem, 3vw, 3rem);
+      line-height: 1.05;
+      color: var(--accent-dark);
+    }
+
+    .hero-text {
+      margin-top: 0.8rem;
+      max-width: 60rem;
+      color: var(--muted);
+      font-size: 1.05rem;
+      line-height: 1.6;
+    }
+
+    .hero-tags {
+      display: flex;
+      gap: 0.65rem;
+      flex-wrap: wrap;
+      margin-top: 1rem;
+    }
+
+    .hero-tag {
+      display: inline-flex;
+      align-items: center;
+      padding: 0.45rem 0.8rem;
+      border-radius: 999px;
+      border: 1px solid #b8d7f5;
+      background: rgba(255, 255, 255, 0.92);
+      color: var(--accent-dark);
+      font-size: 0.86rem;
+      font-weight: 700;
+    }
+
+    .meta {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+      margin-top: 1.3rem;
+    }
+
+    .metric {
+      background: rgba(255, 255, 255, 0.9);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 0.9rem 1.05rem;
+      min-width: 12rem;
+      box-shadow: 0 8px 20px rgba(16, 79, 130, 0.05);
+    }
+
+    .toolbar {
+      padding: 0 2.5rem 1.2rem;
+      display: flex;
+      gap: 0.8rem;
+      flex-wrap: wrap;
+    }
+
+    .toolbar input {
+      flex: 1 1 18rem;
+      min-height: 2.8rem;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      padding: 0 1rem;
+      font-size: 1rem;
+      background: #fff;
+      color: var(--ink);
+    }
+
+    .toolbar label {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0 1rem;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      background: #fff;
+      color: var(--accent-dark);
+      font-weight: 600;
+    }
+
+    main {
+      padding: 0 2rem 2rem;
+    }
+
+    .card {
+      display: grid;
+      grid-template-columns: minmax(280px, 420px) 1fr;
+      gap: 1.2rem;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 1.2rem;
+      margin-bottom: 1rem;
+      box-shadow: var(--shadow);
+    }
+
+    .card > div,
+    .grid > .field {
+      min-width: 0;
+    }
+
+    .preview img {
+      width: 100%;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      background: #fff;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.3rem 0.65rem;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      background: rgba(11, 121, 205, 0.1);
+      color: var(--accent);
+      border: 1px solid rgba(11, 121, 205, 0.12);
+    }
+
+    .badge.warn {
+      background: var(--warn-soft);
+      color: var(--warn);
+      border: 1px solid rgba(199, 120, 17, 0.18);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.8rem;
+      margin: 1rem 0;
+    }
+
+    .field {
+      padding: 0.75rem 0.9rem;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      background: #fafdff;
+      min-width: 0;
+      overflow: hidden;
+    }
+
+    .label {
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-bottom: 0.2rem;
+    }
+
+    .card h2,
+    .field > div:last-child,
+    .field a {
+      overflow-wrap: anywhere;
+      word-break: break-word;
+    }
+
+    .card h2 {
+      line-height: 1.12;
+      font-size: clamp(1.35rem, 2vw, 2rem);
+      max-width: 100%;
+    }
+
+    details {
+      margin-top: 0.8rem;
+      border-top: 1px dashed var(--border);
+      padding-top: 0.8rem;
+    }
+
+    pre {
+      white-space: pre-wrap;
+      word-break: break-word;
+      background: #f5faff;
+      border-radius: 14px;
+      padding: 1rem;
+      border: 1px solid var(--border);
+      max-height: 18rem;
+      overflow: auto;
+      font-size: 0.9rem;
+    }
+
+    a {
+      color: var(--accent);
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    .cabinet-section {
+      padding: 0 2rem 1rem;
+    }
+
+    .section-title {
+      margin: 0 0 1rem 0;
+      color: var(--accent-dark);
+      font-size: 1.45rem;
+      font-weight: 800;
+    }
+
+    .section-subtitle {
+      margin: 0 0 1rem 0;
+      color: var(--muted);
+      font-size: 0.96rem;
+    }
+
+    @media (max-width: 920px) {
+      .hero {
+        grid-template-columns: 1fr;
+      }
+
+      .card {
+        grid-template-columns: 1fr;
+      }
+
+      .grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="hero">
+      <div class="hero-logo">
+        <img src="{{ brand_logo_path }}" alt="Document AI">
+      </div>
+      <div class="hero-copy">
+        <div class="eyebrow">Document AI · локальная обработка</div>
+        <h1>Отчёт по оцифровке паспортов оборудования</h1>
+        <div class="hero-text">
+          Сводный отчёт по OCR-обработке, нанесению штрихкодов, формированию цифровых ключей
+          и подготовке данных для последующей интеграции в 1С.
+        </div>
+        <div class="hero-tags">
+          <span class="hero-tag">OCR</span>
+          <span class="hero-tag">Штрихкоды</span>
+          <span class="hero-tag">1С</span>
+          <span class="hero-tag">PDF</span>
+        </div>
+      </div>
+    </div>
+    <div class="meta">
+      <div class="metric">Всего документов: <strong>{{ total_documents }}</strong></div>
+      <div class="metric">Всего шкафов: <strong>{{ total_cabinets }}</strong></div>
+      <div class="metric">Требуют проверки: <strong>{{ flagged_documents }}</strong></div>
+    </div>
+  </header>
+
+  {% if cabinets %}
+    <section class="cabinet-section">
+      <h2 class="section-title">Карточки шкафов</h2>
+      <p class="section-subtitle">Состав комплектов, штрихкоды шкафов и статус цифрового ключа по каждой сборке.</p>
+      {% for cabinet in cabinets %}
+        <article class="card cabinet-card" style="grid-template-columns:minmax(240px,320px) minmax(0,1fr);">
+          <div class="preview">
+            {% if cabinet.cabinet_barcode_image %}
+              <img src="{{ cabinet.cabinet_barcode_image }}" alt="Штрихкод шкафа {{ cabinet.cabinet_inventory_number }}">
+            {% endif %}
+          </div>
+          <div>
+            <div style="display:flex; gap:0.6rem; flex-wrap:wrap; align-items:center;">
+              <span class="badge">Шкаф</span>
+            </div>
+            <h2 style="margin:0.8rem 0 0.2rem;">{{ cabinet.cabinet_name }}</h2>
+            <div style="color:var(--muted);">Инвентарный номер: {{ cabinet.cabinet_inventory_number }}</div>
+            <div class="grid">
+              <div class="field">
+                <div class="label">Штрихкод шкафа</div>
+                <div>{{ cabinet.cabinet_barcode_value }}</div>
+              </div>
+              <div class="field">
+                <div class="label">Заказ</div>
+                <div>{{ cabinet.order_reference }}</div>
+              </div>
+              <div class="field">
+                <div class="label">Основание группировки</div>
+                <div>{{ cabinet.grouping_basis }}</div>
+              </div>
+              <div class="field">
+                <div class="label">Групповой признак</div>
+                <div>{{ cabinet.group_reference or "—" }}</div>
+              </div>
+              <div class="field">
+                <div class="label">Место хранения</div>
+                <div>{{ cabinet.storage_location }}</div>
+              </div>
+              <div class="field">
+                <div class="label">Статус цифрового ключа</div>
+                <div>{{ cabinet.digital_key_status }}</div>
+              </div>
+              <div class="field">
+                <div class="label">Состав документов</div>
+                <div>{{ cabinet.related_documents|join(" | ") }}</div>
+              </div>
+              <div class="field">
+                <div class="label">Карточка шкафа</div>
+                {% if cabinet.cabinet_card_pdf %}
+                  <div><a href="{{ cabinet.cabinet_card_pdf }}">Открыть PDF карточки</a></div>
+                {% else %}
+                  <div>—</div>
+                {% endif %}
+              </div>
+            </div>
+          </div>
+        </article>
+      {% endfor %}
+    </section>
+  {% endif %}
+
+  <section class="toolbar">
+    <input id="search" type="search" placeholder="Поиск по имени файла, изделию, номеру документа">
+    <label>
+      <input id="flaggedOnly" type="checkbox">
+      Только с замечаниями
+    </label>
+  </section>
+
+  <main>
+    {% for item in results %}
+      <article
+        class="card document-card"
+        data-search="{{ item.source_name }} {{ item.document_number }} {{ item.equipment_name }} {{ item.manufacturer }} {{ item.document_type }} {{ item.cabinet_name }} {{ item.digital_key_status }} {{ item.inventory_number }} {{ item.explicit_order_code }} {{ item.set_reference }} {{ item.grouping_basis }}"
+        data-flagged="{{ 1 if item.review_flags else 0 }}"
+      >
+        <div class="preview">
+          <img src="{{ item.preview_image }}" alt="Превью {{ item.source_name }}">
+        </div>
+
+        <div>
+          <div style="display:flex; gap:0.6rem; flex-wrap:wrap; align-items:center;">
+            <span class="badge">{{ item.document_type }}</span>
+            {% if item.review_flags %}
+              <span class="badge warn">Нужна проверка</span>
+            {% endif %}
+          </div>
+
+          <h2 style="margin:0.8rem 0 0.2rem;">{{ item.source_name }}</h2>
+          <div style="color:var(--muted);">{{ item.document_title }}</div>
+
+          <div class="grid">
+            <div class="field">
+              <div class="label">Наименование изделия</div>
+              <div>{{ item.equipment_name or "—" }}</div>
+            </div>
+            <div class="field">
+              <div class="label">Производитель</div>
+              <div>{{ item.manufacturer or "—" }}</div>
+            </div>
+            <div class="field">
+              <div class="label">Номер документа</div>
+              <div>{{ item.document_number or "—" }}</div>
+            </div>
+            <div class="field">
+              <div class="label">Дата</div>
+              <div>{{ item.issue_date or "—" }}</div>
+            </div>
+            <div class="field">
+              <div class="label">Инвентарный номер</div>
+              <div>{{ item.inventory_number or "—" }}</div>
+            </div>
+            <div class="field">
+              <div class="label">Шкаф</div>
+              <div>{{ item.cabinet_name or "—" }}</div>
+            </div>
+            <div class="field">
+              <div class="label">Основание группировки</div>
+              <div>{{ item.grouping_basis or "—" }}</div>
+            </div>
+            <div class="field">
+              <div class="label">Заводские номера</div>
+              <div>{{ item.serial_numbers|join(", ") if item.serial_numbers else "—" }}</div>
+            </div>
+            <div class="field">
+              <div class="label">Штрихкод</div>
+              <div>
+                {{ item.barcode_value }}
+                {% if item.barcode_image %}
+                  <div style="margin-top:0.6rem;">
+                    <img
+                      src="{{ item.barcode_image }}"
+                      alt="Штрихкод {{ item.barcode_value }}"
+                      style="max-width:100%; height:auto; border-radius:10px; border:1px solid var(--border); background:#fff;"
+                    >
+                  </div>
+                  <div><a href="{{ item.barcode_image }}">Открыть PNG</a></div>
+                {% endif %}
+              </div>
+            </div>
+            <div class="field">
+              <div class="label">Цифровой ключ</div>
+              <div>{{ item.digital_key_id }}</div>
+              <div style="margin-top:0.35rem; color:var(--muted);">
+                {{ item.digital_key_status }}<br>
+                Текущий этап: {{ item.digital_key_current_stage }}
+              </div>
+            </div>
+            <div class="field">
+              <div class="label">Маршрут цифрового ключа</div>
+              <div>{{ item.digital_key_route }}</div>
+            </div>
+            <div class="field">
+              <div class="label">Интеграция в 1С</div>
+              <div>Заказ: {{ item.order_reference }}</div>
+              <div>Код заказа из паспорта: {{ item.explicit_order_code or "—" }}</div>
+              <div>Код комплекта: {{ item.set_reference or "—" }}</div>
+              <div>Признак шкафа: {{ item.cabinet_reference or "—" }}</div>
+              <div>Единица товара: {{ item.item_unit }}</div>
+              <div>Место хранения: {{ item.storage_location }}</div>
+              <div>Код номенклатуры: {{ item.nomenclature_code }}</div>
+            </div>
+            <div class="field">
+              <div class="label">Обновленный PDF</div>
+              {% if item.stamped_pdf %}
+                <div><a href="{{ item.stamped_pdf }}">Открыть документ со штрихкодом</a></div>
+                <div style="margin-top:0.35rem; color:var(--muted);">Размещение: {{ item.barcode_placement }}</div>
+              {% else %}
+                <div>—</div>
+              {% endif %}
+            </div>
+          </div>
+
+          <div class="grid">
+            <div class="field">
+              <div class="label">Технические данные</div>
+              <div>{{ item.technical_data or "—" }}</div>
+            </div>
+            <div class="field">
+              <div class="label">Правила</div>
+              <div>{{ item.rules_summary or "—" }}</div>
+            </div>
+            <div class="field">
+              <div class="label">Ресурсы</div>
+              <div>{{ item.resources_summary or "—" }}</div>
+            </div>
+          </div>
+
+          {% if item.review_flags %}
+            <div class="field" style="border-color:#efc48c;">
+              <div class="label">Что проверить вручную</div>
+              <div>{{ item.review_flags|join(" | ") }}</div>
+            </div>
+          {% endif %}
+
+          <details>
+            <summary>Показать OCR-текст</summary>
+            <pre>{{ item.ocr_text }}</pre>
+          </details>
+        </div>
+      </article>
+    {% endfor %}
+  </main>
+
+  <script>
+    const searchInput = document.getElementById("search");
+    const flaggedOnly = document.getElementById("flaggedOnly");
+    const cards = Array.from(document.querySelectorAll(".document-card"));
+
+    function applyFilters() {
+      const query = searchInput.value.toLowerCase().trim();
+      const onlyFlagged = flaggedOnly.checked;
+
+      cards.forEach((card) => {
+        const haystack = (card.dataset.search || "").toLowerCase();
+        const flagged = card.dataset.flagged === "1";
+        const queryMatch = !query || haystack.includes(query);
+        const flaggedMatch = !onlyFlagged || flagged;
+        card.style.display = queryMatch && flaggedMatch ? "grid" : "none";
+      });
+    }
+
+    searchInput.addEventListener("input", applyFilters);
+    flaggedOnly.addEventListener("change", applyFilters);
+  </script>
+</body>
+</html>

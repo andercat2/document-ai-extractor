@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="220" viewBox="0 0 760 220" role="img" aria-labelledby="title desc">
+  <title id="title">Document AI</title>
+  <desc id="desc">Neutral logo for the local document extraction service</desc>
+  <rect width="760" height="220" rx="28" fill="#ffffff"/>
+  <g transform="translate(28 26)">
+    <rect x="0" y="0" width="168" height="168" rx="34" fill="#0877c9"/>
+    <path d="M47 38h54l30 30v62H47z" fill="#ffffff" opacity=".98"/>
+    <path d="M101 38v31h30" fill="none" stroke="#0877c9" stroke-width="8" stroke-linejoin="round"/>
+    <path d="M66 90h46M66 108h37M66 126h28" fill="none" stroke="#30b7dc" stroke-width="8" stroke-linecap="round"/>
+  </g>
+  <g font-family="Arial, Helvetica, sans-serif">
+    <text x="230" y="94" font-size="56" font-weight="700" fill="#123a63">DOCUMENT AI</text>
+    <text x="233" y="136" font-size="22" font-weight="700" letter-spacing="3" fill="#0877c9">LOCAL EXTRACTION PIPELINE</text>
+    <text x="233" y="171" font-size="19" fill="#56718c">PDF · OCR · validation · structured export</text>
+  </g>
+</svg>

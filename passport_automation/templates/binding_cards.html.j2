@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <title>Карточки ручной привязки</title>
+  <style>
+    :root {
+      --bg: #f5f7f4;
+      --card: #ffffff;
+      --ink: #18212b;
+      --muted: #667085;
+      --line: #d0d7e2;
+      --accent: #0f766e;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Iowan Old Style", "Palatino Linotype", serif;
+      background: linear-gradient(180deg, #fbfcfa, var(--bg));
+      color: var(--ink);
+    }
+    header {
+      padding: 2rem 2rem 1rem;
+    }
+    header h1 { margin: 0 0 0.5rem; }
+    header p { margin: 0; color: var(--muted); max-width: 62rem; }
+    main { padding: 0 1.5rem 2rem; }
+    .card {
+      display: grid;
+      grid-template-columns: 320px 1fr;
+      gap: 1rem;
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      padding: 1rem;
+      margin-bottom: 1rem;
+      box-shadow: 0 10px 28px rgba(24, 33, 43, 0.05);
+    }
+    .preview img {
+      width: 100%;
+      border-radius: 14px;
+      border: 1px solid var(--line);
+      background: #fff;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.75rem;
+      margin-top: 0.8rem;
+    }
+    .field {
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 0.7rem 0.85rem;
+      background: #fbfcfe;
+      min-width: 0;
+    }
+    .field div:last-child,
+    h2 {
+      overflow-wrap: anywhere;
+      word-break: break-word;
+    }
+    .label {
+      color: var(--muted);
+      font-size: 0.8rem;
+      margin-bottom: 0.2rem;
+    }
+    .manual {
+      border-color: rgba(15, 118, 110, 0.25);
+      background: rgba(15, 118, 110, 0.05);
+    }
+    .note {
+      margin-top: 0.9rem;
+      border-left: 4px solid var(--accent);
+      padding-left: 0.8rem;
+      color: var(--muted);
+    }
+    @media (max-width: 920px) {
+      .card { grid-template-columns: 1fr; }
+      .grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Карточки ручной привязки</h1>
+    <p>Карточки показывают все обработанные паспорта. Для ручного распределения удобнее использовать вкладку «Ручная привязка» в приложении, где документы можно раскидывать по шкафам, а этот HTML служит наглядной памяткой.</p>
+    <p>Всего карточек: <strong>{{ total_records }}</strong></p>
+  </header>
+  <main>
+    {% for item in records %}
+      <article class="card">
+        <div class="preview">
+          {% if item["Превью"] %}
+            <img src="{{ item['Превью'] }}" alt="Превью {{ item['Источник'] }}">
+          {% endif %}
+        </div>
+        <div>
+          <h2 style="margin:0;">{{ item["Источник"] }}</h2>
+          <div class="grid">
+            <div class="field">
+              <div class="label">Номер документа</div>
+              <div>{{ item["НомерДокумента"] or "—" }}</div>
+            </div>
+            <div class="field">
+              <div class="label">Изделие</div>
+              <div>{{ item["Изделие"] or "—" }}</div>
+            </div>
+            <div class="field">
+              <div class="label">Заводские номера</div>
+              <div>{{ item["ЗаводскиеНомера"] or "—" }}</div>
+            </div>
+            <div class="field">
+              <div class="label">Текущий шкаф</div>
+              <div>{{ item["ТекущийШкаф"] or "—" }}</div>
+            </div>
+            <div class="field">
+              <div class="label">Текущий номер шкафа</div>
+              <div>{{ item["ТекущийНомерШкафа"] or "—" }}</div>
+            </div>
+            <div class="field">
+              <div class="label">Текущее основание</div>
+              <div>{{ item["ТекущееОснование"] or "—" }}</div>
+            </div>
+            <div class="field">
+              <div class="label">Предлагаемый заказ</div>
+              <div>{{ item["ПредлагаемыйЗаказ"] or "—" }}</div>
+            </div>
+          </div>
+          <div class="grid">
+            <div class="field manual">
+              <div class="label">Режим привязки</div>
+              <div>{{ item["РежимПривязки"] or "Авто" }}</div>
+            </div>
+            <div class="field manual">
+              <div class="label">Название шкафа</div>
+              <div>{{ item["НазваниеШкафа"] or "Заполняется пользователем" }}</div>
+            </div>
+            <div class="field manual">
+              <div class="label">Код комплекта</div>
+              <div>{{ item["КодКомплекта"] or "Заполняется пользователем" }}</div>
+            </div>
+            <div class="field manual">
+              <div class="label">Код заказа</div>
+              <div>{{ item["КодЗаказа"] or "Заполняется пользователем" }}</div>
+            </div>
+            <div class="field manual">
+              <div class="label">Номер шкафа</div>
+              <div>{{ item["НомерШкафа"] or "Заполняется пользователем" }}</div>
+            </div>
+          </div>
+          <div class="note">После сохранения привязки запустите «Применить привязки и обновить» в графическом приложении, и отчет будет пересобран уже с учетом ручного объединения.</div>
+        </div>
+      </article>
+    {% endfor %}
+  </main>
+</body>
+</html>

@@ -1,0 +1,44 @@
+.DS_Store
+__pycache__/
+*.py[cod]
+.venv/
+.venv-*/
+.pytest_cache/
+.ruff_cache/
+.playwright-cli/
+node_modules/
+
+# Generated output and local input documents
+output/
+demo_output/
+examples/generated/
+*.pdf
+*.xlsx
+*.xls
+*.csv
+*.json
+*.zip
+
+# Keep only curated documentation images
+docs/images/*
+!docs/images/.gitkeep
+!docs/images/gui-demo.png
+!docs/images/report-demo.png
+
+# Build artifacts and local model/runtime files
+build/
+dist/
+release/
+*.spec
+*.gguf
+*.onnx
+*.bin
+passport_automation/.bin/
+
+# Secrets and local configuration
+.env
+.env.*
+!.env.example
+*.key
+*.pem
+*.p12
